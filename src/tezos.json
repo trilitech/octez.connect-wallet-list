@@ -197,6 +197,15 @@
       "supportedInteractionStandards": ["wallet_connect", "beacon"],
       "universalLink": "",
       "deepLink": "nightly://"
+    },
+    {
+      "key": "signet_ios",
+      "name": "Signet Mobile",
+      "shortName": "Signet",
+      "color": "",
+      "logo": "tezos_signet.png",
+      "universalLink": "https://signetwallet.org",
+      "deepLink": "signet://"
     }
   ]
 }
