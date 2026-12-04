@@ -10,6 +10,7 @@ const ROOT_DIR = path.join(__dirname, '../')
 const SRC_DIR = path.join(ROOT_DIR, 'src')
 const LOGOS_DIR = path.join(ROOT_DIR, 'logos')
 const DIST_DIR = path.join(ROOT_DIR, 'dist')
+const MAX_LOGO_BYTES = 32 * 1024
 
 interface WalletRegistry {
   version: string
@@ -35,6 +36,13 @@ const convertLogosToBase64 = async (registry: WalletRegistry): Promise<WalletReg
         try {
           const imgPath = path.join(LOGOS_DIR, entry.logo)
           const imgBuffer = await readFile(imgPath)
+
+          // Logos are inlined as base64 into the SDK bundle, so keep them small
+          if (imgBuffer.length > MAX_LOGO_BYTES) {
+            throw new Error(
+              `Logo ${entry.logo} is ${imgBuffer.length} bytes, max is ${MAX_LOGO_BYTES} bytes`
+            )
+          }
 
           if (ext === 'svg') {
             return {
