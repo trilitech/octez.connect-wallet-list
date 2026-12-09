@@ -66,6 +66,15 @@
       "logo": "tezos_signet.png",
       "deepLink": "signet://",
       "downloadLink": "https://github.com/drchrispinnock/signet/releases/latest"
+    },
+    {
+      "key": "amami_desktop",
+      "name": "Amami",
+      "shortName": "Amami",
+      "color": "#fb4f57",
+      "logo": "tezos_desktop-amami.svg",
+      "deepLink": "amami://",
+      "downloadLink": "https://amami.jtez.xyz/"
     }
   ],
   "webList": [
